@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fikr Integrated Academy — Thinking. Character. Excellence.</title>
+
+  <!-- Font Awesome CDN for all icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Fonts: Poppins (headings) + Inter (body) + Amiri (Arabic accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Edit here to restyle the whole site
+       ============================================================ */
+    :root {
+      /* ── Official Brand Colors ── */
+      --green-dark:   #0B5D3B;   /* Deep Premium Green — primary brand color */
+      --green-mid:    #0e7a4e;   /* Slightly lighter green for hover states */
+      --green-light:  #13a065;   /* Light green for checkmarks / accents */
+      --gold:         #C8A44D;   /* Official Gold — highlights, icons, CTAs */
+      --gold-light:   #e8d5a3;   /* Pale gold tint for backgrounds / pills */
+      --cream:        #FFFFFF;   /* White — primary background */
+      --gray-bg:      #F5F5F5;   /* Soft Light Gray — section backgrounds, cards */
+      --white:        #ffffff;
+      --text-dark:    #333333;   /* Charcoal — main body text */
+      --text-mid:     #555555;   /* Mid-gray for secondary text */
+      --text-light:   #888888;   /* Light gray for captions / labels */
+      --border:       rgba(200,164,77,0.25);
+
+      /* ── Official Typography ── */
+      --font-display: 'Poppins', 'Montserrat', sans-serif;   /* Headings */
+      --font-body:    'Inter', 'Open Sans', sans-serif;       /* Body text */
+      --font-arabic:  'Amiri', serif;                         /* Arabic text */
+
+      --radius:       12px;
+      --radius-lg:    20px;
+      --shadow-sm:    0 2px 12px rgba(11,93,59,0.08);
+      --shadow-md:    0 8px 32px rgba(11,93,59,0.12);
+      --shadow-lg:    0 20px 60px rgba(11,93,59,0.18);
+
+      --transition:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);   /* White background */
+      color: var(--text-dark);    /* Charcoal #333333 */
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    a { color: inherit; text-decoration: none; }
+
+    ul { list-style: none; }
+
+    section { position: relative; }
+
+    /* ============================================================
+       UTILITY CLASSES
+       ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-pad { padding: 96px 0; }
+    .section-pad-sm { padding: 64px 0; }
+
+    /* Section label pill above headings */
+    .label-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-light);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-title em { font-style: normal; color: var(--gold); }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 580px;
+      line-height: 1.8;
+    }
+
+    /* Decorative gold divider line */
+    .gold-line {
+      width: 56px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 20px 0;
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+    .btn-primary:hover {
+      background: #b8923c;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--green-dark);
+      border: 2px solid var(--green-dark);
+    }
+    .btn-outline-dark:hover {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .btn-green {
+      background: var(--green-mid);
+      color: var(--white);
+    }
+    .btn-green:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ============================================================
+       NAVIGATION
+       ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition);
+      padding: 0;
+    }
+
+    /* Transparent on hero, solid when scrolled */
+    #navbar.scrolled {
+      background: rgba(26,58,42,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Logo mark */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+    }
+
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-arabic);
+      font-size: 1.4rem;
+      color: var(--green-dark);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo-tagline {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--green-dark) !important;
+      font-weight: 700 !important;
+      padding: 9px 20px !important;
+    }
+
+    .nav-cta:hover {
+      background: #b8923c !important;
+      color: var(--green-dark) !important;
+    }
+
+    /* Mobile hamburger button */
+    .nav-hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+      font-size: 1.4rem;
+      padding: 8px;
+    }
+
+    /* Mobile nav drawer */
+    .nav-mobile {
+      display: flex;
+      flex-direction: column;
+      background: var(--green-dark);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 24px;
+      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+                  padding 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-mobile.open {
+      max-height: 480px;
+      padding: 16px 24px 24px;
+    }
+
+    .nav-mobile a {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: color var(--transition);
+    }
+
+    .nav-mobile a:hover { color: var(--gold); }
+
+    .nav-mobile a:last-child { border-bottom: none; }
+
+    /* ============================================================
+       HERO SECTION
+       ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Full-bleed hero image */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      object-position: center 30%;
+    }
+
+    /* Dark gradient overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(26,58,42,0.92) 0%,
+        rgba(26,58,42,0.75) 50%,
+        rgba(26,58,42,0.5) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Subtle geometric pattern overlay */
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a94b' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 740px;
+      animation: heroFadeUp 1s ease forwards;
+    }
+
+    /* Arabic Bismillah text above title */
+    .hero-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.6rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,169,75,0.2);
+      border: 1px solid rgba(201,169,75,0.4);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Stats bar below hero content */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      color: var(--white);
+    }
+
+    .hero-stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* Desktop: float pills absolutely to bottom-right of hero */
+    @media (min-width: 769px) {
+      /* hero-content must NOT be position:relative so pills escape to #hero */
+      .hero-float-stats {
+        position: absolute;
+        bottom: 48px;
+        right: 48px;
+        left: auto;
+        width: auto;
+        margin-top: 0;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-end;
+      }
+    }
+
+    .hero-float-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 100px;
+      padding: 10px 20px 10px 14px;
+      color: var(--white);
+      width: 260px;
+    }
+
+    .hero-float-pill-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-dark);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .hero-float-pill-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .hero-float-pill-label {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .hero-float-pill-sub {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.04em;
+    }
+
+
+    @media (max-width: 768px) {
+      /* ── Hero: fit entirely within 100vh, premium & minimal ── */
+      #hero {
+        min-height: 100vh;
+        max-height: 100vh;
+        padding-top: 64px;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-content {
+        max-width: 100%;
+        padding-bottom: 0;
+        text-align: center;
+      }
+
+      /* Shrink Arabic Bismillah */
+      .hero-arabic {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+      }
+
+      /* Tighten the label pill */
+      .hero-label {
+        font-size: 0.68rem;
+        padding: 5px 12px;
+        margin-bottom: 14px;
+        letter-spacing: 0.1em;
+      }
+
+      /* Compact heading */
+      .hero-title {
+        font-size: clamp(1.45rem, 7vw, 2rem);
+        line-height: 1.18;
+        margin-bottom: 8px;
+      }
+
+      /* Slim tagline */
+      .hero-tagline {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+      }
+
+      /* Shorter description */
+      .hero-desc {
+        font-size: 0.82rem;
+        line-height: 1.65;
+        margin-bottom: 18px;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Buttons: compact, side by side, centered */
+      .hero-btns {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0;
+        justify-content: center;
+      }
+
+      .hero-btns .btn {
+        font-size: 0.78rem;
+        padding: 10px 16px;
+        gap: 6px;
+      }
+
+      /* Pills inside hero: hidden on mobile (moved to mini-section below) */
+      .hero-float-stats { display: none !important; }
+
+      /* Hide scroll indicator on mobile to save space */
+      .scroll-indicator { display: none; }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator i { font-size: 1.1rem; }
+
+
+
+    /* ============================================================
+       TRUST LOGOS / AFFILIATIONS STRIP
+       ============================================================ */
+    .trust-strip {
+      background: var(--white);
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trust-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .trust-item i { font-size: 1.3rem; color: var(--green-mid); }
+
+    /* ============================================================
+       ABOUT SECTION
+       ============================================================ */
+    #about {
+      background: var(--gray-bg);
+      overflow: hidden;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-image-stack {
+      position: relative;
+      height: 520px;
+    }
+
+    /* Main image */
+    .about-img-main {
+      position: absolute;
+      width: 78%;
+      height: 85%;
+      top: 0;
+      left: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Secondary smaller image */
+    .about-img-secondary {
+      position: absolute;
+      width: 52%;
+      height: 52%;
+      bottom: 0;
+      right: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 5px solid var(--white);
+    }
+
+    /* Gold accent card */
+    .about-accent-card {
+      position: absolute;
+      bottom: 40px;
+      left: -24px;
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-lg);
+      z-index: 5;
+    }
+
+    .about-accent-card .number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .about-accent-card .label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .pillar-card {
+      background: var(--gray-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-3px);
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gold-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       FEATURES / WHY CHOOSE US
+       ============================================================ */
+    #why {
+      background: var(--green-dark);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    #why::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a94b' fill-opacity='0.05'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .why-header {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 64px;
+    }
+
+    .why-header .section-title { color: var(--white); }
+
+    .why-header .section-subtitle { color: rgba(255,255,255,0.7); max-width: 100%; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,169,75,0.2);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .why-card-icon {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, var(--gold), #a07b2e);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+
+    .why-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       ACADEMICS SECTION
+       ============================================================ */
+    #academics {
+      background: var(--white);
+    }
+
+    .academics-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .academics-header .section-subtitle { margin: 0 auto; }
+
+    .academics-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--gray-bg);
+      border: 2px solid transparent;
+      color: var(--text-mid);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green-dark);
+      color: var(--white);
+      border-color: var(--green-dark);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .academics-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .academics-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 420px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .subject-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--gray-bg);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--gold);
+      transition: var(--transition);
+    }
+
+    .subject-item:hover {
+      background: var(--gold-light);
+      transform: translateX(4px);
+    }
+
+    .subject-item i { color: var(--green-mid); font-size: 1.1rem; width: 22px; flex-shrink: 0; }
+
+    .subject-item span { font-size: 0.92rem; font-weight: 600; color: var(--green-dark); }
+
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-light);
+      color: var(--green-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-left: 8px;
+    }
+
+    /* ============================================================
+       ISLAMIC STUDIES SECTION
+       ============================================================ */
+    #islamic {
+      background: var(--gray-bg);
+    }
+
+    .islamic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .islamic-image {
+      height: 500px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    /* Gold border frame effect */
+    .islamic-image::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 2px solid var(--gold);
+      border-radius: calc(var(--radius-lg) + 8px);
+      z-index: -1;
+      opacity: 0.5;
+    }
+
+    .studies-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .study-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .study-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .study-card i { font-size: 1.6rem; color: var(--gold); margin-bottom: 10px; }
+
+    .study-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+
+    .study-card p { font-size: 0.8rem; color: var(--text-mid); line-height: 1.55; }
+
+    /* Arabic verse display */
+    .verse-box {
+      background: var(--green-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-top: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .verse-box::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      font-family: var(--font-arabic);
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.15;
+    }
+
+    .verse-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    .verse-trans {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       TECHNOLOGY SECTION
+       ============================================================ */
+    #technology {
+      background: var(--green-dark);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .tech-text .section-title { color: var(--white); }
+
+    .tech-text .section-subtitle { color: rgba(255,255,255,0.7); }
+
+    .tech-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .tech-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      border: 1px solid rgba(201,169,75,0.15);
+      transition: var(--transition);
+    }
+
+    .tech-feature:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--gold);
+    }
+
+    .tech-feature-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .tech-feature h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+
+    .tech-feature p { font-size: 0.84rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    .tech-image {
+      position: relative;
+    }
+
+    .tech-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 400px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tech-quote {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--gold);
+      color: var(--green-dark);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      max-width: 280px;
+      box-shadow: var(--shadow-lg);
+      z-index: 5;
+    }
+
+    .tech-quote p {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-style: italic;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       CURRICULUM SECTION
+       ============================================================ */
+    #curriculum {
+      background: var(--white);
+    }
+
+    .curriculum-header { text-align: center; margin-bottom: 60px; }
+
+    .curriculum-header .section-subtitle { margin: 0 auto; }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .curriculum-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      background: var(--gray-bg);
+      border: 1px solid var(--border);
+    }
+
+    .curriculum-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-6px);
+    }
+
+    .curriculum-card-header {
+      background: var(--green-dark);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .curriculum-card-header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      background: var(--gold);
+      opacity: 0.15;
+      border-radius: 50%;
+    }
+
+    .curriculum-card-header i { font-size: 2rem; color: var(--gold); margin-bottom: 12px; display: block; }
+
+    .curriculum-card-header h3 {
+      font-family: var(--font-display);
+      color: var(--white);
+      font-size: 1.15rem;
+    }
+
+    .curriculum-card-body { padding: 24px; }
+
+    .curriculum-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .curriculum-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+    }
+
+    .curriculum-list li::before {
+      content: '\f058';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      color: var(--green-light);
+      font-size: 0.85rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       GALLERY SECTION
+       ============================================================ */
+    #gallery {
+      background: var(--gray-bg);
+      overflow: hidden;
+    }
+
+    .gallery-header { text-align: center; margin-bottom: 48px; }
+
+    /* Masonry-style responsive grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+
+    /* Make first item span 2 cols + 2 rows */
+    .gallery-item-large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      height: 220px;
+      cursor: pointer;
+    }
+
+    .gallery-item-large { height: auto; min-height: 456px; }
+
+    .gallery-item img { transition: transform 0.6s ease; }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,58,42,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+    .gallery-item-overlay span {
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+    #testimonials {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .testimonials-header { text-align: center; margin-bottom: 48px; }
+
+    .testimonials-header .section-title { color: var(--white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,169,75,0.2);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .testimonial-author-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    .testimonial-author-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       ADMISSIONS SECTION
+       ============================================================ */
+    #admissions {
+      background: var(--white);
+    }
+
+    .admissions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .admission-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 32px;
+    }
+
+    .admission-step {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 32px;
+      position: relative;
+    }
+
+    /* Vertical connector line */
+    .admission-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 52px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      border: 3px solid var(--gold);
+    }
+
+    .step-content h4 {
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .step-content p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* Contact / Inquiry Form */
+    .admission-form-wrapper {
+      background: var(--gray-bg);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--border);
+    }
+
+    .admission-form-wrapper h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      letter-spacing: 0.03em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      border: 1.5px solid #d8d8d8;
+      border-radius: 8px;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color var(--transition);
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green-mid); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    /* ============================================================
+       CONTACT SECTION
+       ============================================================ */
+    #contact {
+      background: var(--gray-bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--green-dark);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item h4 {
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .contact-item p, .contact-item a {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      transition: color var(--transition);
+    }
+
+    .contact-item a:hover { color: var(--green-mid); }
+
+    /* WhatsApp button */
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 8px;
+      transition: var(--transition);
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe57;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--green-dark);
+      transform: translateY(-3px);
+    }
+
+    /* Map embed */
+    .map-container {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 380px;
+      box-shadow: var(--shadow-md);
+      border: 3px solid var(--white);
+    }
+
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: #0f2318;
+      color: var(--white);
+      padding: 72px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+
+    .footer-logo-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--gold);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-arabic);
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .footer-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-logo-tagline {
+      font-size: 0.65rem;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-about {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      transition: color var(--transition);
+    }
+
+    .footer-bottom-links a:hover { color: var(--gold); }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Fade-in-up on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Staggered children reveals */
+    .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal-stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+    .reveal-stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s; }
+    .reveal-stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.2s; }
+    .reveal-stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.3s; }
+    .reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.4s; }
+    .reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.5s; }
+
+    /* ============================================================
+       RESPONSIVE — TABLET (≤ 1024px)
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid,
+      .academics-content,
+      .islamic-grid,
+      .tech-grid,
+      .admissions-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+
+      .about-image-stack { height: 400px; }
+
+      .why-grid,
+      .curriculum-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .gallery-item-large { grid-column: span 2; }
+
+      .tech-quote { position: static; max-width: 100%; margin-top: 24px; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE (≤ 768px)
+       ============================================================ */
+    @media (max-width: 768px) {
+      /* Navigation */
+      .nav-links { display: none; }
+      .nav-hamburger { display: block; }
+
+      /* Hero */
+      .hero-stats { gap: 24px; }
+
+      /* Pillars, academics tabs */
+      .about-pillars,
+      .studies-grid { grid-template-columns: 1fr; }
+
+      .academics-tabs { justify-content: flex-start; overflow-x: auto; padding-bottom: 8px; }
+
+      .tab-btn { flex-shrink: 0; }
+
+      /* Grids collapse to single column */
+      .why-grid,
+      .curriculum-grid,
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .gallery-item-large { grid-column: span 2; min-height: 260px; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+      /* Admissions form */
+      .form-row { grid-template-columns: 1fr; }
+
+      /* About image stack simplification on mobile */
+      .about-image-stack { height: 300px; }
+      .about-img-secondary { display: none; }
+      .about-accent-card { left: 0; }
+
+      /* Tech quote */
+      .tech-quote { display: none; }
+
+      /* Section padding */
+      .section-pad { padding: 64px 0; }
+    }
+
+    /* ============================================================
+       RESPONSIVE — SMALL MOBILE (≤ 480px)
+       ============================================================ */
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item-large { grid-column: span 1; min-height: 240px; }
+      .hero-stats { flex-direction: column; gap: 16px; }
+    }
+
+    /* ============================================================
+       CUSTOM CURSOR — subtle gold ring + dot, academy aesthetic
+       ============================================================ */
+    @media (pointer: fine) {
+      *, *::before, *::after { cursor: none !important; }
+
+      #custom-cursor-ring {
+        position: fixed;
+        top: 0; left: 0;
+        width: 34px; height: 34px;
+        border: 2px solid rgba(200, 164, 77, 0.5);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
+        transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+        will-change: transform;
+      }
+
+      #custom-cursor-dot {
+        position: fixed;
+        top: 0; left: 0;
+        width: 6px; height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 100000;
+        transform: translate(-50%, -50%);
+        will-change: transform;
+      }
+
+      body.cursor-hover #custom-cursor-ring {
+        width: 50px; height: 50px;
+        border-color: rgba(200, 164, 77, 0.85);
+        background: rgba(200, 164, 77, 0.07);
+      }
+      body.cursor-hover #custom-cursor-dot {
+        background: var(--green-dark);
+      }
+    }
+
+    /* ============================================================
+       MOBILE PILLARS MINI-SECTION (mobile only, sits after hero)
+       ============================================================ */
+    #hero-pillars-mobile { display: none; }
+
+    @media (max-width: 768px) {
+      #hero-pillars-mobile {
+        display: block;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hpm-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hpm-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 16px;
+        border-bottom: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+      }
+
+      .hpm-item:nth-child(2n)  { border-right: none; }
+      .hpm-item:nth-child(3),
+      .hpm-item:nth-child(4)   { border-bottom: none; }
+
+      .hpm-icon {
+        width: 36px; height: 36px;
+        background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+
+      .hpm-text { display: flex; flex-direction: column; line-height: 1.25; }
+
+      .hpm-label {
+        font-family: var(--font-display);
+        font-size: 0.77rem;
+        font-weight: 700;
+        color: var(--green-dark);
+      }
+
+      .hpm-sub {
+        font-size: 0.65rem;
+        color: var(--text-light);
+        margin-top: 2px;
+      }
+    }
+
+    /* ============================================================
+       BACK TO TOP BUTTON
+       ============================================================ */
+    #back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      width: 44px;
+      height: 44px;
+      background: var(--green-dark);
+      border: 1px solid rgba(200, 164, 77, 0.35);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.85rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background 0.25s ease, box-shadow 0.25s ease;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(11, 93, 59, 0.22);
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #back-to-top:hover {
+      background: var(--green-mid);
+      box-shadow: 0 6px 24px rgba(11, 93, 59, 0.35);
+      border-color: rgba(200, 164, 77, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      #back-to-top {
+        bottom: 20px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor elements -->
+<div id="custom-cursor-ring"></div>
+<div id="custom-cursor-dot"></div>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+
+<!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">ف</div><!-- Arabic letter "Fa" for Fikr -->
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Fikr Integrated Academy</span>
+          <span class="nav-logo-tagline">Thinking · Character · Excellence</span>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#islamic">Islamic Studies</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#admissions" class="nav-cta">Apply Now</a></li>
+      </ul>
+
+      <!-- Mobile hamburger -->
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <i class="fas fa-bars" id="hamburgerIcon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div class="nav-mobile" id="mobileNav">
+      <a href="#about" class="mobile-link">About Us</a>
+      <a href="#academics" class="mobile-link">Academics</a>
+      <a href="#islamic" class="mobile-link">Islamic Studies</a>
+      <a href="#technology" class="mobile-link">Technology</a>
+      <a href="#curriculum" class="mobile-link">Curriculum</a>
+      <a href="#gallery" class="mobile-link">Gallery</a>
+      <a href="#admissions" class="mobile-link">Admissions</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section id="hero">
+    <!-- Background image from Unsplash (children learning / school) -->
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1800&auto=format&fit=crop&q=80"
+        alt="Students learning in a bright, modern classroom"
+        loading="eager"
+      />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <!-- Bismillah in Arabic -->
+        <span class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+
+        <h1 class="hero-title">
+          Raising Future<br/>
+          <em>Leaders</em> with<br/>
+          Knowledge &amp; Character
+        </h1>
+
+        <p class="hero-tagline">Thinking. Character. Excellence.</p>
+
+        <p class="hero-desc">
+          A purpose-driven academy combining Islamic values, academic excellence
+          and practical technology education to prepare students for leadership,
+          life and the future.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#admissions" class="btn btn-primary">
+            <i class="fas fa-pen-to-square"></i> Apply Now
+          </a>
+          <a href="#admissions" class="btn btn-outline">
+            <i class="fas fa-calendar-check"></i> Book a Visit
+          </a>
+          <a href="#about" class="btn btn-outline">
+            <i class="fas fa-chevron-down"></i> Learn More
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Floating stat pills — direct child of #hero so absolute positioning is relative to it -->
+    <div class="hero-float-stats">
+      <div class="hero-float-pill">
+        <div class="hero-float-pill-icon"><i class="fas fa-award"></i></div>
+        <div class="hero-float-pill-text">
+          <span class="hero-float-pill-label">British Mastery</span>
+          <span class="hero-float-pill-sub">Curriculum Standard</span>
+        </div>
+      </div>
+      <div class="hero-float-pill">
+        <div class="hero-float-pill-icon"><i class="fas fa-book-quran"></i></div>
+        <div class="hero-float-pill-text">
+          <span class="hero-float-pill-label">Islamic Tarbiyyah</span>
+          <span class="hero-float-pill-sub">Faith-Centred Education</span>
+        </div>
+      </div>
+      <div class="hero-float-pill">
+        <div class="hero-float-pill-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="hero-float-pill-text">
+          <span class="hero-float-pill-label">Digital Literacy</span>
+          <span class="hero-float-pill-sub">Coding &amp; Technology</span>
+        </div>
+      </div>
+      <div class="hero-float-pill">
+        <div class="hero-float-pill-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="hero-float-pill-text">
+          <span class="hero-float-pill-label">Character Development</span>
+          <span class="hero-float-pill-sub">Values &amp; Leadership</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MOBILE PILLARS MINI-SECTION (hidden on desktop via CSS)
+       ============================================================ -->
+  <div id="hero-pillars-mobile">
+    <div class="hpm-inner">
+      <div class="hpm-item">
+        <div class="hpm-icon"><i class="fas fa-award"></i></div>
+        <div class="hpm-text">
+          <span class="hpm-label">British Mastery</span>
+          <span class="hpm-sub">Curriculum Standard</span>
+        </div>
+      </div>
+      <div class="hpm-item">
+        <div class="hpm-icon"><i class="fas fa-book-quran"></i></div>
+        <div class="hpm-text">
+          <span class="hpm-label">Islamic Tarbiyyah</span>
+          <span class="hpm-sub">Faith-Centred Education</span>
+        </div>
+      </div>
+      <div class="hpm-item">
+        <div class="hpm-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="hpm-text">
+          <span class="hpm-label">Digital Literacy</span>
+          <span class="hpm-sub">Coding &amp; Technology</span>
+        </div>
+      </div>
+      <div class="hpm-item">
+        <div class="hpm-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="hpm-text">
+          <span class="hpm-label">Character Development</span>
+          <span class="hpm-sub">Values &amp; Leadership</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ABOUT SECTION
+       ============================================================ -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Image stack (left side) -->
+        <div class="about-image-stack reveal">
+          <div class="about-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&auto=format&fit=crop&q=80"
+              alt="Students engaged in classroom learning"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-img-secondary">
+            <img
+              src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format&fit=crop&q=80"
+              alt="Teacher guiding a student"
+              loading="lazy"
+            />
+          </div>
+          <!-- Floating stat card -->
+          <div class="about-accent-card">
+            <div class="number">A+</div>
+            <div class="label">Academic Environment</div>
+          </div>
+        </div>
+
+        <!-- Text (right side) -->
+        <div class="reveal">
+          <div class="label-pill">
+            <i class="fas fa-school"></i>
+            About Us
+          </div>
+          <h2 class="section-title">
+            A Different Kind of <em>Learning</em> Experience
+          </h2>
+          <div class="gold-line"></div>
+          <p class="section-subtitle">
+            At FIKR Integrated Academy, we believe education should prepare children
+            not only for examinations, but for life, leadership, and success in the
+            Hereafter. We integrate Islamic values, academic excellence, technology,
+            and character development into the learner's daily experience — not as
+            separate add-ons, but as one coherent whole.
+          </p>
+
+          <div class="about-pillars">
+            <!-- Four core pillars -->
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fas fa-star-and-crescent"></i></div>
+              <h4>Faith</h4>
+              <p>Strong Islamic foundation woven into every dimension of school life.</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fas fa-graduation-cap"></i></div>
+              <h4>Knowledge</h4>
+              <p>Academic excellence through the Nigerian curriculum, taught for deep understanding.</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fas fa-microchip"></i></div>
+              <h4>Innovation</h4>
+              <p>Technology integrated from an early stage — learners become creators, not consumers.</p>
+            </div>
+            <div class="pillar-card">
+              <div class="pillar-icon"><i class="fas fa-users"></i></div>
+              <h4>Responsibility</h4>
+              <p>Character, moral courage and service to community built alongside academics.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+       ============================================================ -->
+  <section id="why" class="section-pad">
+    <div class="container">
+      <div class="why-header reveal">
+        <div class="label-pill" style="background:rgba(201,169,75,0.2); color:var(--gold-light);">
+          <i class="fas fa-lightbulb"></i>
+          Why Fikr Academy
+        </div>
+        <h2 class="section-title" style="color:var(--white);">
+          Where Faith, Knowledge &amp;<br/><em>Technology</em> Meet
+        </h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.7); max-width:100%;">
+          Rather than treating Faith, Knowledge, Innovation, and Responsibility as separate programmes,
+          FIKR integrates them into the learner's daily educational experience.
+        </p>
+      </div>
+
+      <div class="why-grid reveal-stagger">
+        <!-- Card 1 -->
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-book-open"></i></div>
+          <h3>Mathematics Mastery</h3>
+          <p>We emphasise understanding before memorisation — developing number sense, logical thinking, problem-solving, and real-life application skills, not just exam passes.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-mosque"></i></div>
+          <h3>Islamic Excellence Programme</h3>
+          <p>Qur'an, Tajweed, Arabic, Seerah, daily Adhkaar, and Islamic manners are structured into school life — nurturing learners who are confident in faith and guided by sound values.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-code"></i></div>
+          <h3>Technology &amp; Future Skills</h3>
+          <p>From digital literacy to coding foundations and computational thinking, learners are equipped to become innovators and problem-solvers in the digital world.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-globe"></i></div>
+          <h3>Strong Literacy Programme</h3>
+          <p>Reading fluency, vocabulary, writing, public speaking, and critical reading form the backbone of all learning — producing confident readers, writers, and communicators.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-star"></i></div>
+          <h3>Nigerian Curriculum</h3>
+          <p>FIKR follows the Nigerian curriculum while going deeper — emphasising genuine understanding, critical thinking, and mastery across all approved subjects.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fas fa-crown"></i></div>
+          <h3>Small Learning Communities</h3>
+          <p>Smaller class sizes, close learner support, mentorship, and strong parent communication mean every child gets the individual attention they deserve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACADEMICS SECTION
+       ============================================================ -->
+  <section id="academics" class="section-pad">
+    <div class="container">
+      <div class="academics-header reveal">
+        <div class="label-pill"><i class="fas fa-graduation-cap"></i> Academics</div>
+        <h2 class="section-title">World-Class <em>Education</em></h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+        <p class="section-subtitle">
+          FIKR follows the Nigerian curriculum while emphasising deeper understanding
+          and mastery. Learning is designed to encourage critical thinking,
+          communication, and genuine problem-solving — not just examination success.
+        </p>
+      </div>
+
+      <!-- Tab switcher between Primary and Secondary -->
+      <div class="academics-tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'primary')">
+          <i class="fas fa-child"></i> Primary School
+        </button>
+        <button class="tab-btn" onclick="switchTab(this,'secondary')">
+          <i class="fas fa-user-graduate"></i> Secondary School
+          <span class="coming-soon-badge"><i class="fas fa-clock"></i> Coming Soon</span>
+        </button>
+      </div>
+
+      <!-- PRIMARY tab content -->
+      <div id="primary" class="tab-panel active">
+        <div class="academics-content reveal">
+          <div class="academics-image">
+            <img
+              src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&auto=format&fit=crop&q=80"
+              alt="Primary school children working with learning materials"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h3 class="section-title" style="font-size:1.8rem;">Primary School Programme</h3>
+            <div class="gold-line"></div>
+            <p style="color:var(--text-mid); font-size:0.95rem; line-height:1.8; margin-bottom:8px;">
+              A structured learning environment where every child builds a strong
+              academic foundation alongside Islamic values and early digital skills.
+              We follow the Nigerian curriculum with a focus on genuine understanding,
+              not rote memorisation.
+            </p>
+            <div class="subject-list">
+              <div class="subject-item">
+                <i class="fas fa-calculator"></i>
+                <span>Mathematics Mastery — Number Sense, Problem Solving &amp; Mental Maths</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-book"></i>
+                <span>English Language — Literacy, Reading Fluency &amp; Writing Skills</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-flask"></i>
+                <span>Basic Science, Social Studies &amp; Civic Education</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-laptop"></i>
+                <span>Basic Technology &amp; Digital Literacy Foundations</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-star-and-crescent"></i>
+                <span>Islamic Studies — Qur'an, Tajweed, Arabic &amp; Seerah</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-palette"></i>
+                <span>Creative Arts, Business Studies &amp; National Values</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECONDARY tab content -->
+      <div id="secondary" class="tab-panel">
+        <div class="academics-content reveal">
+          <div class="academics-image">
+            <img
+              src="https://images.pexels.com/photos/7742816/pexels-photo-7742816.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Secondary school students working on computers"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h3 class="section-title" style="font-size:1.8rem;">Secondary School Programme</h3>
+            <div class="gold-line"></div>
+            <p style="color:var(--text-mid); font-size:0.95rem; line-height:1.8; margin-bottom:8px;">
+              Building on the primary foundation with deeper academics, advanced
+              Islamic studies, and expanded technology skills to prepare confident,
+              capable young people for the future.
+              <strong style="color:var(--gold);">Launching soon.</strong>
+            </p>
+            <div class="subject-list">
+              <div class="subject-item">
+                <i class="fas fa-atom"></i>
+                <span>Advanced Sciences, Mathematics &amp; Humanities</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-code"></i>
+                <span>Coding Foundations &amp; Computational Thinking</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-robot"></i>
+                <span>Presentation Skills, Productivity Tools &amp; Internet Research</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-certificate"></i>
+                <span>WAEC/NECO Readiness &amp; National Curriculum Compliance</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-microsoft"></i>
+                <span>Project-Based Learning &amp; Personal Development</span>
+              </div>
+              <div class="subject-item">
+                <i class="fas fa-mosque"></i>
+                <span>Advanced Islamic Studies, Arabic Language &amp; Character Development</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ISLAMIC STUDIES SECTION
+       ============================================================ -->
+  <section id="islamic" class="section-pad">
+    <div class="container">
+      <div class="islamic-grid">
+
+        <!-- Image -->
+        <div class="islamic-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800&auto=format&fit=crop&q=80"
+            alt="Students in an Islamic studies class with Quran"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Text -->
+        <div class="reveal">
+          <div class="label-pill">
+            <i class="fas fa-star-and-crescent"></i>
+            Islamic Studies
+          </div>
+          <h2 class="section-title">
+            Rooted in <em>Faith</em>,<br/>Guided by Values
+          </h2>
+          <div class="gold-line"></div>
+          <p class="section-subtitle">
+            Every learner participates in a structured Islamic Excellence Programme
+            designed to strengthen faith, character, and Islamic understanding.
+            Our goal is to nurture learners who are confident in their faith
+            and guided by sound Islamic values.
+          </p>
+
+          <div class="studies-grid">
+            <div class="study-card">
+              <i class="fas fa-quran"></i>
+              <h4>Qur'an Reading &amp; Memorisation</h4>
+              <p>Structured hifz and reading support with qualified teachers.</p>
+            </div>
+            <div class="study-card">
+              <i class="fas fa-microphone"></i>
+              <h4>Tajweed Foundations</h4>
+              <p>Proper recitation rules taught carefully from an early age.</p>
+            </div>
+            <div class="study-card">
+              <i class="fas fa-language"></i>
+              <h4>Arabic Language</h4>
+              <p>Spoken and written Arabic for Qur'anic understanding and communication.</p>
+            </div>
+            <div class="study-card">
+              <i class="fas fa-mosque"></i>
+              <h4>Islamic Studies &amp; Seerah</h4>
+              <p>Grounded understanding of deen through the life of the Prophet ﷺ.</p>
+            </div>
+            <div class="study-card">
+              <i class="fas fa-scale-balanced"></i>
+              <h4>Daily Adhkaar</h4>
+              <p>Regular remembrance of Allah instilled as a daily habit from early on.</p>
+            </div>
+            <div class="study-card">
+              <i class="fas fa-heart"></i>
+              <h4>Adab &amp; Character</h4>
+              <p>Islamic manners, etiquette, and character development woven into daily life.</p>
+            </div>
+          </div>
+
+          <!-- Qur'anic verse display -->
+          <div class="verse-box">
+            <div class="verse-arabic">
+              اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ
+            </div>
+            <div class="verse-trans">
+              "Read in the name of your Lord who created." — Surah Al-Alaq 96:1
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TECHNOLOGY & INNOVATION SECTION
+       ============================================================ -->
+  <section id="technology" class="section-pad">
+    <div class="container">
+      <div class="tech-grid">
+
+        <!-- Text -->
+        <div class="tech-text reveal">
+          <div class="label-pill" style="background:rgba(201,169,75,0.2); color:var(--gold-light);">
+            <i class="fas fa-microchip"></i>
+            Technology &amp; Innovation
+          </div>
+          <h2 class="section-title">
+            Building Creators,<br/>Not Just <em>Consumers</em>
+          </h2>
+          <div class="gold-line"></div>
+          <p class="section-subtitle">
+            Technology is integrated into learning from an early stage at FIKR.
+            We want learners to become creators, innovators, and problem-solvers —
+            not passive consumers of technology.
+          </p>
+
+          <div class="tech-features">
+            <div class="tech-feature">
+              <div class="tech-feature-icon"><i class="fas fa-laptop-code"></i></div>
+              <div>
+                <h4>Digital Literacy &amp; Internet Research</h4>
+                <p>Students learn responsible, informed digital citizenship and how to navigate and evaluate online information effectively.</p>
+              </div>
+            </div>
+            <div class="tech-feature">
+              <div class="tech-feature-icon"><i class="fas fa-brain"></i></div>
+              <div>
+                <h4>Coding Foundations &amp; Computational Thinking</h4>
+                <p>Introducing programming logic and problem-solving through code from a young age — building the mindset of a builder, not a user.</p>
+              </div>
+            </div>
+            <div class="tech-feature">
+              <div class="tech-feature-icon"><i class="fas fa-code"></i></div>
+              <div>
+                <h4>Productivity &amp; Presentation Skills</h4>
+                <p>Learners develop proficiency in digital tools for communication, organisation, and presenting ideas with confidence.</p>
+              </div>
+            </div>
+            <div class="tech-feature">
+              <div class="tech-feature-icon"><i class="fas fa-certificate"></i></div>
+              <div>
+                <h4>Responsible Technology Use</h4>
+                <p>Every learner understands the ethics, boundaries, and responsibilities that come with living and working in a digital world.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image + pull-quote -->
+        <div class="tech-image reveal">
+          <div class="tech-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&auto=format&fit=crop&q=80"
+              alt="Students working on computers in a modern ICT lab"
+              loading="lazy"
+            />
+          </div>
+          <div class="tech-quote">
+            <p>
+              "We want learners to become creators, innovators, and problem-solvers — not passive consumers."
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CURRICULUM SECTION
+       ============================================================ -->
+  <section id="curriculum" class="section-pad">
+    <div class="container">
+      <div class="curriculum-header reveal">
+        <div class="label-pill"><i class="fas fa-sitemap"></i> Our Curriculum</div>
+        <h2 class="section-title">An <em>Integrated</em> Academic Framework</h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+        <p class="section-subtitle">
+          FIKR's curriculum integrates four essential dimensions — Islamic excellence,
+          academic achievement, literacy and communication, and future skills — into
+          one coherent daily learning experience.
+        </p>
+      </div>
+
+      <div class="curriculum-grid reveal-stagger">
+        <!-- Academic Excellence -->
+        <div class="curriculum-card">
+          <div class="curriculum-card-header">
+            <i class="fas fa-calculator"></i>
+            <h3>Academic Excellence</h3>
+          </div>
+          <div class="curriculum-card-body">
+            <ul class="curriculum-list">
+              <li>English Language, Mathematics &amp; Basic Science</li>
+              <li>Social Studies, Civic Education &amp; National Values</li>
+              <li>Business Studies, Creative Arts &amp; Basic Technology</li>
+              <li>Understanding before memorisation — mastery approach</li>
+              <li>Critical thinking and real-world problem solving</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Literacy & Communication -->
+        <div class="curriculum-card">
+          <div class="curriculum-card-header">
+            <i class="fas fa-flag"></i>
+            <h3>Literacy &amp; Communication</h3>
+          </div>
+          <div class="curriculum-card-body">
+            <ul class="curriculum-list">
+              <li>Reading fluency and vocabulary development</li>
+              <li>Writing skills and critical reading</li>
+              <li>Public speaking and listening skills</li>
+              <li>Confident communicators across all subjects</li>
+              <li>Strong literacy as the foundation of all learning</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Weekend Academy -->
+        <div class="curriculum-card">
+          <div class="curriculum-card-header">
+            <i class="fas fa-globe-africa"></i>
+            <h3>Weekend Academy</h3>
+          </div>
+          <div class="curriculum-card-body">
+            <ul class="curriculum-list">
+              <li>Weekend sessions extending learning beyond school days</li>
+              <li>Islamic Studies, Qur'an &amp; Arabic reinforcement</li>
+              <li>Technology skills and project-based learning</li>
+              <li>Personal development and growth sessions</li>
+              <li>Additional support and enrichment for every learner</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY SECTION
+       ============================================================ -->
+  <section id="gallery" class="section-pad">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <div class="label-pill"><i class="fas fa-images"></i> School Life</div>
+        <h2 class="section-title">Life at <em>Fikr Academy</em></h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">
+          A glimpse into the vibrant, purposeful and joyful learning environment we have created.
+        </p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <!-- Large feature image -->
+        <div class="gallery-item gallery-item-large">
+          <img
+            src="https://images.pexels.com/photos/8423020/pexels-photo-8423020.jpeg?auto=compress&cs=tinysrgb&w=900"
+            alt="Classroom with teacher and students"
+            loading="lazy"
+          />
+          <div class="gallery-item-overlay"><span>Classrooms</span></div>
+        </div>
+
+        <!-- Smaller images -->
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/5621934/pexels-photo-5621934.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="ICT lab session"
+            loading="lazy"
+          />
+          <div class="gallery-item-overlay"><span>ICT Lab</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/34407205/pexels-photo-34407205.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Children in Islamic studies session"
+            loading="lazy"
+          />
+          <div class="gallery-item-overlay"><span>Islamic Studies</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/7750751/pexels-photo-7750751.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="STEM activities"
+            loading="lazy"
+          />
+          <div class="gallery-item-overlay"><span>STEM Activities</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/8617956/pexels-photo-8617956.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="Students learning at their desks"
+            loading="lazy"
+          />
+          <div class="gallery-item-overlay"><span>Students Learning</span></div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/8500421/pexels-photo-8500421.jpeg?auto=compress&cs=tinysrgb&w=600"
+            alt="School environment"
+            loading="lazy"
+          />
+          <div class="gallery-item-overlay"><span>School Environment</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <!-- TESTIMONIALS SECTION — commented out, restore when ready
+  <section id="testimonials" class="section-pad">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <div class="label-pill" style="background:rgba(201,169,75,0.2); color:var(--gold-light);">
+          <i class="fas fa-quote-left"></i>
+          Parent Voices
+        </div>
+        <h2 class="section-title" style="color:var(--white);">
+          What Families Are <em>Saying</em>
+        </h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+      </div>
+
+      <div class="testimonials-grid reveal-stagger">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "What drew us to Fikr Academy was the unique combination of strong Islamic
+            values and genuine academic rigour. Our child is thriving — confident,
+            curious and growing in faith."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop&q=80" alt="Parent" loading="lazy" />
+            </div>
+            <div>
+              <div class="testimonial-author-name">Umm Ibrahim</div>
+              <div class="testimonial-author-role">Parent of Year 3 pupil</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "The technology programme here is unlike anything I have seen in other
+            Nigerian schools. My daughter is coding at age 9 and understands
+            AI concepts — I am genuinely impressed."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Parent" loading="lazy" />
+            </div>
+            <div>
+              <div class="testimonial-author-name">Alhaji Musa Adamu</div>
+              <div class="testimonial-author-role">Parent of Year 4 pupil</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "The warmth and professionalism of the teachers is exceptional. Our son
+            memorised his first surah in month one and loves going to school every
+            day — that says everything."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" alt="Parent" loading="lazy" />
+            </div>
+            <div>
+              <div class="testimonial-author-name">Sister Khadijah</div>
+              <div class="testimonial-author-role">Parent of Year 1 pupil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  END TESTIMONIALS -->
+
+  <!-- ============================================================
+       ADMISSIONS SECTION
+       ============================================================ -->
+  <section id="admissions" class="section-pad">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:60px;" class="reveal">
+        <div class="label-pill"><i class="fas fa-pen-to-square"></i> Admissions</div>
+        <h2 class="section-title">Join the <em>Fikr Family</em></h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+        <p class="section-subtitle" style="margin:0 auto;">
+          We welcome applications from families who share our values of excellence,
+          faith and a commitment to their children's future.
+        </p>
+      </div>
+
+      <div class="admissions-grid">
+        <!-- Admission process steps -->
+        <div class="reveal">
+          <h3 style="font-family:var(--font-display); color:var(--green-dark); margin-bottom:8px; font-size:1.3rem;">
+            Admission Process
+          </h3>
+          <p style="font-size:0.9rem; color:var(--text-mid); margin-bottom:4px;">
+            We welcome families who share our values of faith, knowledge, and a
+            genuine commitment to their children's future. Our admissions process
+            is designed to be clear, supportive, and straightforward.
+          </p>
+
+          <div class="admission-steps">
+            <div class="admission-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Enquiry &amp; Initial Contact</h4>
+                <p>Submit the enquiry form, call us or send a WhatsApp message. Our admissions team will respond within 24 hours.</p>
+              </div>
+            </div>
+            <div class="admission-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>School Visit &amp; Tour</h4>
+                <p>We invite you to visit the school, meet the team and see the learning environment for yourself.</p>
+              </div>
+            </div>
+            <div class="admission-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Entry Assessment</h4>
+                <p>A friendly, age-appropriate assessment helps us understand your child's current level and learning needs.</p>
+              </div>
+            </div>
+            <div class="admission-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>Offer &amp; Enrolment</h4>
+                <p>Once a place is offered, complete enrolment paperwork and secure your child's place. Welcome to the Fikr family!</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+            <a href="#contact" class="btn btn-green">
+              <i class="fas fa-calendar-check"></i> Schedule a Visit
+            </a>
+            <a href="https://wa.me/2348106514123" class="whatsapp-btn" target="_blank">
+              <i class="fab fa-whatsapp"></i> WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <!-- Enquiry Form -->
+        <div class="admission-form-wrapper reveal">
+          <h3>Send an Enquiry</h3>
+          <p class="form-subtitle">Fill in the form below and our admissions team will be in touch.</p>
+
+          <!-- NOTE: This is a frontend-only form. Connect to a backend or FormSpree for live submissions. -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="parentName">Parent/Guardian Name *</label>
+              <input type="text" id="parentName" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="08XXXXXXXXX" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="your@email.com" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="childName">Child's Name</label>
+              <input type="text" id="childName" placeholder="Child's full name" />
+            </div>
+            <div class="form-group">
+              <label for="childAge">Child's Age / Year Group</label>
+              <select id="childAge">
+                <option value="">Select age</option>
+                <option>3 - 4 years (Nursery)</option>
+                <option>5 years (Year 1)</option>
+                <option>6 years (Year 2)</option>
+                <option>7 years (Year 3)</option>
+                <option>8 years (Year 4)</option>
+                <option>9 years (Year 5)</option>
+                <option>10 years (Year 6)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message / Questions</label>
+            <textarea id="message" placeholder="Tell us about your child or ask any questions..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="submitForm()">
+            <i class="fas fa-paper-plane"></i> Submit Enquiry
+          </button>
+
+          <p style="font-size:0.78rem; color:var(--text-light); margin-top:12px; text-align:center;">
+            Or email us directly at <strong>fikracademy@outlook.com</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+       ============================================================ -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:60px;" class="reveal">
+        <div class="label-pill"><i class="fas fa-envelope"></i> Contact Us</div>
+        <h2 class="section-title">We'd Love to <em>Hear From You</em></h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact details -->
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Call Us</h4>
+              <p><a href="tel:+2348106514123">0810 651 4123</a></p>
+              <p><a href="tel:+2348060792402">0806 079 2402</a></p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4>Email Us</h4>
+              <a href="mailto:fikracademy@outlook.com">fikracademy@outlook.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <h4>School Address</h4>
+              <p>Fikr Integrated Academy<br/>Address to be updated once finalised.<br/>Nigeria.</p>
+            </div>
+          </div>
+
+          <!-- WhatsApp quick contact -->
+          <div>
+            <h4 style="font-weight:700; color:var(--green-dark); margin-bottom:12px; font-size:0.92rem;">
+              Quick Contact via WhatsApp
+            </h4>
+            <a href="https://wa.me/2348106514123" target="_blank" class="whatsapp-btn">
+              <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i>
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <!-- Social media links -->
+          <div>
+            <h4 style="font-weight:700; color:var(--green-dark); margin-bottom:12px; font-size:0.92rem;">
+              Follow Us
+            </h4>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+              <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Map embed -->
+        <!-- Replace the src with an actual Google Maps embed URL once the school address is finalised -->
+        <div class="map-container reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.5185374046614!2d7.4904!3d9.0579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMDMnMjguNCJOIDfCsDI5JzI1LjQiRQ!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Fikr Integrated Academy Location Map"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand column -->
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-icon">ف</div>
+            <div>
+              <div class="footer-logo-name">Fikr Integrated Academy</div>
+              <div class="footer-logo-tagline">Thinking · Character · Excellence</div>
+            </div>
+          </div>
+          <p class="footer-about">
+            A purpose-driven academy combining Islamic values, academic excellence
+            and practical technology education to prepare students for leadership,
+            life and the future.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin-right:6px;"></i>About Us</a></li>
+            <li><a href="#academics"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin-right:6px;"></i>Academics</a></li>
+            <li><a href="#islamic"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin-right:6px;"></i>Islamic Studies</a></li>
+            <li><a href="#technology"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin-right:6px;"></i>Technology</a></li>
+            <li><a href="#curriculum"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin-right:6px;"></i>Curriculum</a></li>
+            <li><a href="#gallery"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin-right:6px;"></i>Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Programmes -->
+        <div class="footer-col">
+          <h4>Programmes</h4>
+          <ul>
+            <li><a href="#academics">Primary School</a></li>
+            <li><a href="#academics">Secondary School</a></li>
+            <li><a href="#islamic">Qur'an Programme</a></li>
+            <li><a href="#islamic">Arabic Language</a></li>
+            <li><a href="#technology">Coding &amp; Tech</a></li>
+            <li><a href="#technology">STEM Activities</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <a href="tel:+2348106514123">
+                <i class="fas fa-phone" style="margin-right:8px;"></i>0810 651 4123
+              </a>
+            </li>
+            <li>
+              <a href="tel:+2348060792402">
+                <i class="fas fa-phone" style="margin-right:8px;"></i>0806 079 2402
+              </a>
+            </li>
+            <li>
+              <a href="mailto:fikracademy@outlook.com">
+                <i class="fas fa-envelope" style="margin-right:8px;"></i>fikracademy@outlook.com
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/2348106514123" target="_blank">
+                <i class="fab fa-whatsapp" style="margin-right:8px;"></i>WhatsApp Us
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom bar -->
+      <div class="footer-bottom">
+        <p>© <span id="footer-year">2026</span> Fikr Integrated Academy. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Safeguarding</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — Navigation, Tabs, Scroll Animations, Form
+       ============================================================ -->
+  <script>
+    /* ——————————————————————————————————
+       FOOTER YEAR: Auto-updates each year
+    —————————————————————————————————— */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+
+    /* ——————————————————————————————————
+       NAVBAR: Scroll behaviour
+       Adds .scrolled class when user scrolls > 80px
+    —————————————————————————————————— */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+    // Ensure correct state on page load
+    if (window.scrollY > 80) navbar.classList.add('scrolled');
+
+
+    /* ——————————————————————————————————
+       MOBILE MENU: Toggle open/close
+    —————————————————————————————————— */
+    const hamburgerBtn  = document.getElementById('hamburgerBtn');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const mobileNav     = document.getElementById('mobileNav');
+
+    hamburgerBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+      // Switch icon between bars and X
+      hamburgerIcon.className = mobileNav.classList.contains('open')
+        ? 'fas fa-xmark'
+        : 'fas fa-bars';
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburgerIcon.className = 'fas fa-bars';
+      });
+    });
+
+
+    /* ——————————————————————————————————
+       ACADEMICS TABS: Switch between Primary & Secondary
+       Called directly from onclick attributes in HTML
+    —————————————————————————————————— */
+    function switchTab(btn, tabId) {
+      // Deactivate all tabs and panels
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+      // Activate clicked tab and matching panel
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+
+    /* ——————————————————————————————————
+       SCROLL REVEAL ANIMATION
+       Uses IntersectionObserver for performance
+    —————————————————————————————————— */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target); // Animate only once
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    // Observe all elements with .reveal or .reveal-stagger
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+
+    /* ——————————————————————————————————
+       FORM SUBMISSION (frontend only)
+       Replace with real backend / FormSpree endpoint for live use
+    —————————————————————————————————— */
+    function submitForm() {
+      const name    = document.getElementById('parentName').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const email   = document.getElementById('email').value.trim();
+
+      if (!name || !phone || !email) {
+        alert('Please fill in your name, phone number and email address.');
+        return;
+      }
+
+      // Success message
+      alert(
+        'Thank you, ' + name + '!\n\n' +
+        'Your enquiry has been received. Our admissions team will contact you on ' +
+        phone + ' within 24 hours.\n\nJazakAllahu Khayran!'
+      );
+
+      // Clear form fields after submission
+      ['parentName','phone','email','childName','childAge','message'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+
+
+    /* ——————————————————————————————————
+       SMOOTH ANCHOR SCROLLING
+       Accounts for fixed navbar height (~80px)
+    —————————————————————————————————— */
+    /* ——————————————————————————————————
+       CUSTOM CURSOR
+    —————————————————————————————————— */
+    (function() {
+      const ring = document.getElementById('custom-cursor-ring');
+      const dot  = document.getElementById('custom-cursor-dot');
+      if (!ring || !dot) return;
+
+      // Only activate on non-touch devices
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+
+      let mx = -100, my = -100; // off-screen until first move
+      let rx = -100, ry = -100;
+      let raf;
+
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        // Dot follows instantly
+        dot.style.transform = 'translate(' + mx + 'px, ' + my + 'px) translate(-50%, -50%)';
+      });
+
+      // Ring follows with slight lag
+      function animateRing() {
+        rx += (mx - rx) * 0.14;
+        ry += (my - ry) * 0.14;
+        ring.style.transform = 'translate(' + rx + 'px, ' + ry + 'px) translate(-50%, -50%)';
+        raf = requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Hover effect on interactive elements
+      const hoverEls = 'a, button, [role="button"], input, textarea, select, label';
+      document.querySelectorAll(hoverEls).forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    })();
+
+
+    /* ——————————————————————————————————
+       BACK TO TOP
+    —————————————————————————————————— */
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = 80; // Height of fixed navbar
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
